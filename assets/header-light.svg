@@ -9,12 +9,12 @@
 .end{fill:#b4532a;opacity:0;animation:rise .4s cubic-bezier(.2,.7,.2,1) 2.6s forwards}
 @keyframes rise{to{opacity:1;transform:none}}
 @keyframes draw{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion: reduce){*{animation:none!important}.rise{opacity:1;transform:none}.trace{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}.rise,.show,.band,.flag,.lbl,.cap{opacity:1!important;transform:none!important}.trace,.curve{stroke-dashoffset:0!important}}
 </style>
 <text class="name rise" x="40" y="62">Akshayini</text>
 <text class="sub rise d1" x="40" y="92">Student developer. I build software around security, health data and networks.</text>
 <path class="trace" pathLength="1" d="M40 170 H120 C150 170 160 120 190 120 S230 160 260 150 S300 112 330 128 H360 V140 H380 V118 H400 V140 H420 V118 H440 V140 H470 V128 H500 V150 H530 V110 H560 V150 H590 V130 H620 V150 H650 V110 H680 V150 H800"/>
-<circle class="end" cx="800" cy="150" r="4"/>
+<circle class="end show" cx="800" cy="150" r="4"/>
 <g class="rise d2">
 <text class="lab" x="225" y="200" text-anchor="middle">glucotrack</text>
 <text class="lab" x="415" y="200" text-anchor="middle">netx</text>
