@@ -8,7 +8,7 @@ import { FIELD, FIELDS } from "../lib/fields";
 import { bandColor, fmtDate, num, pct, signed } from "../lib/format";
 import { Link } from "../lib/router";
 
-const LINE_COLOR = "var(--accent)"; // one series shows at a time, so one accent is enough
+const LINE_COLOR = "var(--accent)"; // one series is shown at a time, so one accent is enough
 const METRICS = [["risk", "Risk"], ["glucose", "Glucose"], ["bmi", "BMI"], ["blood_pressure", "Blood pressure"], ["insulin", "Insulin"], ["skin_thickness", "Skin thickness"], ["age", "Age"], ["pregnancies", "Pregnancies"], ["pedigree", "Family history"]];
 
 export default function PatientDetail({ reference, query }) {
@@ -57,15 +57,15 @@ export default function PatientDetail({ reference, query }) {
     <div className="container page">
       <div className="page-head">
         <div>
-          <div className="small muted"><Link to="/app/patients">Patients</Link> / {patient.reference_id}</div>
-          <h1 className="mono" style={{ fontSize: 26, marginTop: 4 }}>{patient.reference_id}</h1>
+          <div className="crumbs"><Link to="/app/patients">Patients</Link> / <span className="mono">{patient.reference_id}</span></div>
+          <h1 className="mono" style={{ fontSize: 30 }}>{patient.reference_id}</h1>
         </div>
-        <Link to={newLink} className="btn primary"><Icon name="plus" /> New screening</Link>
+        <Link to={newLink} className="btn primary"><Icon name="plus" /> Screen a visit</Link>
       </div>
 
       {history.length === 0 ? (
-        <div className="card"><Empty icon="history" title="No screenings yet" text="The history and charts appear after the first visit."
-          action={<Link to={newLink} className="btn primary">Record first screening</Link>} /></div>
+        <div className="card"><Empty icon="history" title="No screenings yet" text="The history and the trend appear after the first visit."
+          action={<Link to={newLink} className="btn primary">Record the first screening</Link>} /></div>
       ) : (
         <>
           <div className="card summary-strip">
@@ -73,39 +73,39 @@ export default function PatientDetail({ reference, query }) {
             <div className="item"><div className="l">Since last visit</div><div className="v"><Change value={an.risk.change_since_previous} /></div></div>
             <div className="item"><div className="l">Since first visit</div><div className="v"><Change value={an.visits > 1 ? an.risk.change_since_first : null} /></div></div>
             <div className="item"><div className="l">Visits</div><div className="v">{an.visits}</div></div>
-            <p className="small muted" style={{ flex: "1 1 300px" }}>{an.summary}</p>
+            <p className="about">{an.summary}</p>
           </div>
 
-          <div className="card mt-16">
-            <div className="card-head"><h3>Visits</h3><span className="tiny faint">Click a visit to see it below</span></div>
+          <div className="card mt-24">
+            <div className="card-head"><h2>Visits</h2><span className="small muted">Select a visit to see its details</span></div>
             <div className="timeline" role="listbox" aria-label="Visits">
               {history.map((a, i) => (
                 <div className="tl-item" key={a.id}>
                   <span className="tl-dot" style={{ background: bandColor(a.risk_band) }} />
                   <button className={`tl-card ${i === sel ? "on" : ""}`} onClick={() => setSel(i)} role="option" aria-selected={i === sel}>
-                    <div className="date">Visit {a.visit_number} · {fmtDate(a.assessed_at)}</div>
+                    <div className="date">Visit {a.visit_number}, {fmtDate(a.assessed_at)}</div>
                     <div className="p" style={{ color: bandColor(a.risk_band) }}>{pct(a.probability)}</div>
-                    <div className="kv">{i > 0 ? <Change value={a.probability - history[i - 1].probability} /> : <span className="faint">first visit</span>}</div>
+                    <div className="kv">{i > 0 ? <Change value={a.probability - history[i - 1].probability} /> : <span className="faint">First visit</span>}</div>
                   </button>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="card mt-16">
+          <div className="card mt-24">
             <div className="tabs" role="tablist">
-              <button role="tab" aria-selected={tab === "chart"} className={tab === "chart" ? "on" : ""} onClick={() => setTab("chart")}>Chart</button>
+              <button role="tab" aria-selected={tab === "chart"} className={tab === "chart" ? "on" : ""} onClick={() => setTab("chart")}>Trend</button>
               <button role="tab" aria-selected={tab === "table"} className={tab === "table" ? "on" : ""} onClick={() => setTab("table")}>All values</button>
             </div>
             {tab === "chart" ? (
               <>
-                <div className="seg" style={{ marginBottom: 12 }} aria-label="What to show">
+                <div className="seg" style={{ marginBottom: 20 }} aria-label="What to show">
                   {METRICS.map(([k, l]) => <button key={k} className={metric === k ? "on" : ""} onClick={() => setMetric(k)}>{l}</button>)}
                 </div>
                 <LineChart points={points} height={300} selected={sel} onSelect={setSel}
                   yDomain={isRisk ? [0, Math.min(1, Math.max(0.6, Math.ceil((maxRisk + 0.1) * 10) / 10))] : undefined}
                   yFormat={isRisk ? (v) => `${Math.round(v * 100)}%` : (v) => num(v)}
-                  thresholds={isRisk ? [{ value: 0.3, label: "Moderate 30%", color: "var(--mod)" }, { value: 0.5, label: "High 50%", color: "var(--high)" }] : []}
+                  thresholds={isRisk ? [{ value: 0.3, label: "Moderate from 30%", color: "var(--mod)" }, { value: 0.5, label: "High from 50%", color: "var(--high)" }] : []}
                   series={[{ key: metric, label: isRisk ? "Risk" : FIELD[metric].label, color: LINE_COLOR, area: isRisk,
                     format: isRisk ? (v) => pct(v) : (v) => `${num(v)} ${FIELD[metric].unit}` }]}
                   ariaLabel={`${isRisk ? "Risk" : FIELD[metric].label} across visits`} />
@@ -113,9 +113,9 @@ export default function PatientDetail({ reference, query }) {
             ) : (
               <div style={{ overflowX: "auto" }}>
                 <table className="data">
-                  <thead><tr><th></th>{history.map((a, i) => <th key={a.id} className="r" style={{ cursor: "pointer", color: i === sel ? "var(--accent)" : undefined }} onClick={() => setSel(i)}>Visit {a.visit_number}<div className="tiny faint" style={{ fontWeight: 500 }}>{fmtDate(a.assessed_at)}</div></th>)}</tr></thead>
+                  <thead><tr><th>Measure</th>{history.map((a, i) => <th key={a.id} className="r" style={{ cursor: "pointer", color: i === sel ? "var(--accent)" : undefined }} onClick={() => setSel(i)}>Visit {a.visit_number}<div className="tiny faint" style={{ fontWeight: 400 }}>{fmtDate(a.assessed_at)}</div></th>)}</tr></thead>
                   <tbody>
-                    <tr><td><b>Risk</b></td>{history.map((a) => <td key={a.id} className="r num" style={{ color: bandColor(a.risk_band), fontWeight: 500 }}>{pct(a.probability)}</td>)}</tr>
+                    <tr><td>Risk</td>{history.map((a) => <td key={a.id} className="r num" style={{ color: bandColor(a.risk_band) }}>{pct(a.probability)}</td>)}</tr>
                     {FIELDS.map((f) => (
                       <tr key={f.key}><td>{f.short || f.label} <span className="faint tiny">{f.unit === "count" || f.unit === "score" ? "" : f.unit}</span></td>
                         {history.map((a) => <td key={a.id} className="r num">{num(a.factors[f.key])}</td>)}</tr>
@@ -127,27 +127,27 @@ export default function PatientDetail({ reference, query }) {
           </div>
 
           {cur && (
-            <div className="card mt-16">
+            <div className="card mt-24">
               <div className="card-head">
-                <div><h3>Visit {cur.visit_number} · {fmtDate(cur.assessed_at)}</h3><p>Recorded by {cur.created_by_name || "unknown"}</p></div>
-                <button className="btn primary" onClick={() => report(cur)} disabled={downloading === cur.id}>
+                <div><h2>Visit {cur.visit_number}, {fmtDate(cur.assessed_at)}</h2><p>Recorded by {cur.created_by_name || "unknown"}</p></div>
+                <button className="btn" onClick={() => report(cur)} disabled={downloading === cur.id}>
                   {downloading === cur.id ? <Spinner /> : <Icon name="download" />} Download PDF</button>
               </div>
-              <p style={{ color: "var(--text-2)" }}>{cur.explanation}</p>
-              {cur.notes && <p className="small muted mt-8">Note: {cur.notes}</p>}
-              <div className="form-grid mt-16" style={{ gap: 12 }}>
+              <p className="text-2">{cur.explanation}</p>
+              {cur.notes && <p className="small muted mt-12">Note: {cur.notes}</p>}
+              <div className="form-grid mt-24" style={{ gap: 20 }}>
                 {FIELDS.map((f) => {
                   const prev = sel > 0 ? history[sel - 1].factors[f.key] : null;
                   return (
                     <div key={f.key}>
                       <div className="tiny muted">{f.short || f.label}</div>
-                      <div className="num"><b style={{ fontSize: 16 }}>{num(cur.factors[f.key])}</b> <span className="tiny faint">{f.unit === "count" || f.unit === "score" ? "" : f.unit}</span>
+                      <div className="num"><span style={{ fontSize: 16 }}>{num(cur.factors[f.key])}</span> <span className="tiny faint">{f.unit === "count" || f.unit === "score" ? "" : f.unit}</span>
                         {prev != null && cur.factors[f.key] !== prev && <span className="tiny faint"> ({signed(cur.factors[f.key] - prev, f.key === "pedigree" ? 3 : 1)})</span>}</div>
                     </div>
                   );
                 })}
               </div>
-              <p className="tiny faint mt-16"><Icon name="alert" size={12} /> Screening estimate only, not a diagnosis.</p>
+              <p className="tiny faint mt-24">Screening estimate only. Not a diagnosis.</p>
             </div>
           )}
         </>

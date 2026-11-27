@@ -29,13 +29,13 @@ function niceTicks(min, max, count = 5) {
 /**
  * Time-series line chart.
  * points: [{ t: ISO date string, label?: string, [seriesKey]: number }]
- * series: [{ key, label, color, format: v => string }]
+ * series: [{ key, label, color, format: v => string, area? }]
  * thresholds: [{ value, label, color }]  (horizontal reference lines)
  */
-export function LineChart({ points, series, height = 260, yDomain, thresholds = [], selected, onSelect, yFormat = (v) => v, ariaLabel }) {
+export function LineChart({ points, series, height = 280, yDomain, thresholds = [], selected, onSelect, yFormat = (v) => v, ariaLabel }) {
   const [ref, width] = useWidth();
   const [hover, setHover] = useState(null);
-  const pad = { l: 46, r: 18, t: 16, b: 34 };
+  const pad = { l: 48, r: 16, t: 20, b: 36 };
   const iw = width - pad.l - pad.r, ih = height - pad.t - pad.b;
 
   const geo = useMemo(() => {
@@ -50,7 +50,6 @@ export function LineChart({ points, series, height = 260, yDomain, thresholds = 
     const X = (t) => pad.l + ((t - t0) / (t1 - t0)) * iw;
     const Y = (v) => pad.t + (1 - (v - lo2) / (hi2 - lo2)) * ih;
     const yt = yDomain ? niceTicks(lo2, hi2, 4).ticks.filter((v) => v >= lo2 && v <= hi2) : ticks;
-    // x ticks: up to 6 evenly spaced dates
     const n = Math.min(6, Math.max(2, Math.floor(iw / 110)));
     const short = t1 - t0 < 200 * 86400000;
     const lab = (t) => (short ? fmtDayMonth(new Date(t)) : fmtShortDate(new Date(t)));
@@ -86,7 +85,7 @@ export function LineChart({ points, series, height = 260, yDomain, thresholds = 
         {geo.yt.map((v) => (
           <g key={v}>
             <line className="grid-line" x1={pad.l} x2={width - pad.r} y1={geo.Y(v)} y2={geo.Y(v)} />
-            <text x={pad.l - 8} y={geo.Y(v) + 4} textAnchor="end">{yFormat(v)}</text>
+            <text x={pad.l - 10} y={geo.Y(v) + 4} textAnchor="end">{yFormat(v)}</text>
           </g>
         ))}
         {geo.xt.map((t, i) => (
@@ -96,8 +95,8 @@ export function LineChart({ points, series, height = 260, yDomain, thresholds = 
         ))}
         {thresholds.map((th) => (
           <g key={th.label}>
-            <line x1={pad.l} x2={width - pad.r} y1={geo.Y(th.value)} y2={geo.Y(th.value)} stroke={th.color} strokeDasharray="4 4" strokeOpacity=".55" />
-            <text x={width - pad.r} y={geo.Y(th.value) - 5} textAnchor="end" style={{ fill: th.color, opacity: 0.85 }}>{th.label}</text>
+            <line x1={pad.l} x2={width - pad.r} y1={geo.Y(th.value)} y2={geo.Y(th.value)} stroke={th.color} strokeDasharray="3 4" strokeOpacity=".7" />
+            <text x={width - pad.r} y={geo.Y(th.value) - 6} textAnchor="end" style={{ fill: th.color }}>{th.label}</text>
           </g>
         ))}
         {series.map((s) => {
@@ -107,11 +106,11 @@ export function LineChart({ points, series, height = 260, yDomain, thresholds = 
             ? `${d}L${pts[pts.length - 1][0].toFixed(1)},${pad.t + ih}L${pts[0][0].toFixed(1)},${pad.t + ih}Z` : null;
           return (
             <g key={s.key}>
-              {area && <path d={area} fill={s.color} opacity=".08" />}
-              <path d={d} fill="none" stroke={s.color} strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+              {area && <path d={area} fill={s.color} opacity=".07" />}
+              <path d={d} fill="none" stroke={s.color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
               {pts.map(([x, v], i) => {
                 const active = i === hi || i === selected;
-                return <circle key={i} cx={x} cy={geo.Y(v)} r={active ? 5.5 : 3.5} fill={active ? s.color : "var(--surface)"} stroke={s.color} strokeWidth="2" />;
+                return <circle key={i} cx={x} cy={geo.Y(v)} r={active ? 5 : 3.5} fill={active ? s.color : "var(--surface)"} stroke={s.color} strokeWidth="2" />;
               })}
             </g>
           );
@@ -120,11 +119,11 @@ export function LineChart({ points, series, height = 260, yDomain, thresholds = 
       </svg>
       {hi != null && (
         <div className="chart-tip" style={{ left: `${(geo.X(geo.ts[hi]) / width) * 100}%`, top: Math.min(...series.map((s) => points[hi][s.key] != null ? geo.Y(points[hi][s.key]) : ih)) }}>
-          <b>{points[hi].label ? `${points[hi].label} · ` : ""}{fmtDate(points[hi].t)}</b>
+          <b>{points[hi].label ? `${points[hi].label}, ` : ""}{fmtDate(points[hi].t)}</b>
           {series.map((s) => points[hi][s.key] != null && (
             <div key={s.key} className="s"><span className="sw" style={{ background: s.color }} />{s.label}: <strong>{s.format ? s.format(points[hi][s.key]) : points[hi][s.key]}</strong></div>
           ))}
-          {onSelect && <div className="tiny faint" style={{ marginTop: 3 }}>Click to open this visit</div>}
+          {onSelect && <div className="tiny faint" style={{ marginTop: 4 }}>Open this visit</div>}
         </div>
       )}
     </div>
@@ -135,7 +134,7 @@ export function LineChart({ points, series, height = 260, yDomain, thresholds = 
 export function MonthlyBars({ data, height = 220, color = "var(--accent)" }) {
   const [ref, width] = useWidth();
   const [hover, setHover] = useState(null);
-  const pad = { l: 32, r: 8, t: 14, b: 30 };
+  const pad = { l: 36, r: 8, t: 14, b: 32 };
   const iw = width - pad.l - pad.r, ih = height - pad.t - pad.b;
   const max = Math.max(4, ...data.map((d) => d.count));
   const { ticks, hi } = niceTicks(0, max, 4);
@@ -145,7 +144,7 @@ export function MonthlyBars({ data, height = 220, color = "var(--accent)" }) {
       <svg viewBox={`0 0 ${width} ${height}`} height={height} role="img" aria-label="Screenings per month" onMouseLeave={() => setHover(null)}>
         {ticks.map((v) => (
           <g key={v}><line className="grid-line" x1={pad.l} x2={width - pad.r} y1={pad.t + ih - (v / hi) * ih} y2={pad.t + ih - (v / hi) * ih} />
-            <text x={pad.l - 8} y={pad.t + ih - (v / hi) * ih + 4} textAnchor="end">{v}</text></g>
+            <text x={pad.l - 10} y={pad.t + ih - (v / hi) * ih + 4} textAnchor="end">{v}</text></g>
         ))}
         {data.map((d, i) => {
           const h = (d.count / hi) * ih;
@@ -153,8 +152,8 @@ export function MonthlyBars({ data, height = 220, color = "var(--accent)" }) {
           return (
             <g key={d.month} onMouseEnter={() => setHover(i)}>
               <rect x={pad.l + i * bw} y={pad.t} width={bw} height={ih} fill="transparent" />
-              <rect x={x} y={pad.t + ih - h} width={bw * 0.6} height={Math.max(h, d.count ? 2 : 0)} rx="3"
-                fill={color} opacity={hover == null || hover === i ? 0.9 : 0.4} />
+              <rect x={x} y={pad.t + ih - h} width={bw * 0.6} height={Math.max(h, d.count ? 2 : 0)} rx="2"
+                fill={color} opacity={hover == null || hover === i ? 0.85 : 0.35} />
               {(i % Math.ceil(data.length / Math.max(3, Math.floor(iw / 52))) === 0 || i === data.length - 1) &&
                 <text x={pad.l + i * bw + bw / 2} y={height - 10} textAnchor="middle">{fmtMonth(d.month)}</text>}
             </g>
@@ -170,21 +169,21 @@ export function MonthlyBars({ data, height = 220, color = "var(--accent)" }) {
   );
 }
 
-/** Horizontal stacked bar of risk bands: counts {Low, Moderate, High} */
+const BANDS = [["Low", "var(--low)"], ["Moderate", "var(--mod)"], ["High", "var(--high)"]];
+
+/** Share of patients by latest risk band: counts {Low, Moderate, High} */
 export function BandBar({ counts }) {
   const total = (counts.Low || 0) + (counts.Moderate || 0) + (counts.High || 0);
-  const items = [["Low", "var(--low)"], ["Moderate", "var(--mod)"], ["High", "var(--high)"]];
   return (
     <div>
-      <div style={{ display: "flex", height: 14, borderRadius: 99, overflow: "hidden", background: "var(--surface-3)" }} role="img"
-        aria-label={items.map(([k]) => `${k}: ${counts[k] || 0}`).join(", ")}>
-        {total > 0 && items.map(([k, c]) => counts[k] ? <div key={k} title={`${k}: ${counts[k]}`} style={{ width: `${(counts[k] / total) * 100}%`, background: c }} /> : null)}
+      <div className="bands" role="img" aria-label={BANDS.map(([k]) => `${k}: ${counts[k] || 0}`).join(", ")}>
+        {total > 0 && BANDS.map(([k, c]) => counts[k] ? <div key={k} title={`${k}: ${counts[k]}`} style={{ width: `${(counts[k] / total) * 100}%`, background: c }} /> : null)}
       </div>
-      <div className="grid g-3 mt-16" style={{ gap: 10 }}>
-        {items.map(([k, c]) => (
+      <div className="band-legend">
+        {BANDS.map(([k, c]) => (
           <div key={k}>
-            <div className="small muted row" style={{ gap: 6 }}><span style={{ width: 8, height: 8, borderRadius: 2, background: c, display: "inline-block" }} />{k}</div>
-            <div style={{ fontSize: 22, fontWeight: 500 }} className="num">{counts[k] || 0}</div>
+            <span className="k"><i style={{ background: c }} />{k}</span>
+            <div className="figure">{counts[k] || 0}</div>
             <div className="tiny faint">{total ? Math.round(((counts[k] || 0) / total) * 100) : 0}% of patients</div>
           </div>
         ))}
@@ -198,14 +197,14 @@ export function Gauge({ p, band }) {
   const color = { Low: "var(--low)", Moderate: "var(--mod)", High: "var(--high)" }[band] || "var(--accent)";
   const len = Math.PI * 80;
   return (
-    <div className="gauge" aria-label={`Estimated risk ${Math.round(p * 100)} percent, ${band}`}>
-      <svg viewBox="0 0 200 112" width="190">
-        <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--surface-3)" strokeWidth="14" strokeLinecap="round" />
-        <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke={color} strokeWidth="14" strokeLinecap="round"
-          strokeDasharray={`${Math.max(0.01, p) * len} ${len}`} style={{ transition: "stroke-dasharray .6s ease" }} />
+    <div className="gauge" role="img" aria-label={`Estimated risk ${Math.round(p * 100)} percent, ${band} risk`}>
+      <svg viewBox="0 0 200 112" width="200" aria-hidden="true">
+        <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--surface-3)" strokeWidth="10" strokeLinecap="butt" />
+        <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke={color} strokeWidth="10" strokeLinecap="butt"
+          strokeDasharray={`${Math.max(0.01, p) * len} ${len}`} style={{ transition: "stroke-dasharray .6s var(--ease)" }} />
         {[0.3, 0.5].map((t) => {
           const a = Math.PI * (1 - t);
-          return <line key={t} x1={100 + 66 * Math.cos(a)} y1={100 - 66 * Math.sin(a)} x2={100 + 94 * Math.cos(a)} y2={100 - 94 * Math.sin(a)} stroke="var(--bg)" strokeWidth="2.5" />;
+          return <line key={t} x1={100 + 68 * Math.cos(a)} y1={100 - 68 * Math.sin(a)} x2={100 + 92 * Math.cos(a)} y2={100 - 92 * Math.sin(a)} stroke="var(--surface)" strokeWidth="2" />;
         })}
       </svg>
       <div className="pct" style={{ color }}>{Math.round(p * 100)}%</div>

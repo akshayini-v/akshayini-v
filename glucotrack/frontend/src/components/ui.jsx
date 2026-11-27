@@ -21,9 +21,7 @@ const PATHS = {
   sun: "M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z M12 1v2 M12 21v2 M4.2 4.2l1.4 1.4 M18.4 18.4l1.4 1.4 M1 12h2 M21 12h2 M4.2 19.8l1.4-1.4 M18.4 5.6l1.4-1.4",
   moon: "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",
   logout: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9",
-  database: "M12 8c4.4 0 8-1.3 8-3s-3.6-3-8-3-8 1.3-8 3 3.6 3 8 3z M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5 M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
   layers: "M12 2l10 5-10 5L2 7z M2 17l10 5 10-5 M2 12l10 5 10-5",
-  eye: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
   x: "M18 6L6 18 M6 6l12 12",
   refresh: "M23 4v6h-6 M1 20v-6h6 M3.5 9a9 9 0 0 1 14.8-3.4L23 10 M1 14l4.6 4.4A9 9 0 0 0 20.5 15",
   calc: "M5 3h14v18H5z M8 7h8 M8 11h2 M14 11h2 M8 15h2 M14 15h2 M8 18h2 M14 18h2",
@@ -38,16 +36,16 @@ export function Icon({ name, size = 16, stroke = 1.5, ...rest }) {
   );
 }
 
-export const Spinner = ({ lg }) => <span className={`spinner${lg ? " lg" : ""}`} role="progressbar" aria-label="Loading" />;
+export const Spinner = () => <span className="spinner" role="progressbar" aria-label="Loading" />;
 
 export function Loading({ text = "Loading…" }) {
-  return <div className="loading-block"><Spinner lg /><span>{text}</span></div>;
+  return <div className="loading-block"><Spinner /><span>{text}</span></div>;
 }
 
 export function Empty({ icon = "info", title, text, action }) {
   return (
     <div className="empty">
-      <div className="ico"><Icon name={icon} size={20} /></div>
+      <div className="ico"><Icon name={icon} size={18} /></div>
       <h3>{title}</h3>
       {text && <p>{text}</p>}
       {action}
@@ -75,19 +73,19 @@ export function RiskBar({ p }) {
   return (
     <div className="riskbar">
       <div className="track"><div className="fill" style={{ width: `${Math.max(3, p * 100)}%`, background: bandColor(band) }} /></div>
-      <b className="num">{pct(p)}</b>
+      <span className="num">{pct(p)}</span>
     </div>
   );
 }
 
-/** Change in risk (probability difference), shown in percentage points. Up = worse (red). */
+/** Change in risk (probability difference), shown in percentage points. Up = higher risk (red). */
 export function Change({ value, unit = "pts", invert = false, digits = 0 }) {
   if (value == null) return <span className="faint">–</span>;
   const v = unit === "pts" ? value * 100 : value;
   const flat = Math.abs(v) < (unit === "pts" ? 1 : 0.05);
   const worse = invert ? v < 0 : v > 0;
   const cls = flat ? "chg-flat" : worse ? "chg-up" : "chg-down";
-  return <span className={`num ${cls}`}>{flat ? "±0" : signed(v, digits)} {unit}{!flat && (v > 0 ? " ↑" : " ↓")}</span>;
+  return <span className={`num ${cls}`}>{flat ? "No change" : `${signed(v, digits)} ${unit}${v > 0 ? " ↑" : " ↓"}`}</span>;
 }
 
 export function Modal({ title, children, footer, onClose, wide }) {
@@ -118,15 +116,15 @@ export function Field({ label, unit, error, hint, children, className = "", html
   );
 }
 
-export function Disclaimer({ compact }) {
+export function Disclaimer() {
   return (
     <div className="note warn" role="note">
       <Icon name="alert" />
       <div>
-        <b>Not a medical diagnosis.</b>{" "}
-        {compact
-          ? "This is a screening estimate from a statistical model. Diabetes can only be diagnosed with laboratory tests interpreted by a clinician."
-          : "This percentage is a screening estimate from a logistic-regression model trained on the public Pima Indians Diabetes dataset (768 adult women of Pima heritage). It has not been clinically validated for other populations. Diabetes can only be diagnosed with laboratory tests (such as HbA1c or fasting glucose) interpreted by a qualified clinician. Do not start, stop or change any treatment based on this result."}
+        <b style={{ color: "var(--text)", fontWeight: 500 }}>This is not a diagnosis.</b>{" "}
+        The estimate comes from a statistical model trained on the public Pima Indians Diabetes dataset, which covers 768 adult women of Pima heritage.
+        It has not been validated for other groups. Diabetes is diagnosed with laboratory tests such as HbA1c or fasting glucose, read by a clinician.
+        Do not start, stop or change treatment based on this result.
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-// The eight-factor form and the result panel, shared by the public portal and the hospital workflow.
+// The eight-factor form and the result panel, shared by the public check and the hospital workflow.
 import { useState } from "react";
 import { FIELDS, FIELD } from "../lib/fields";
 import { effectWords, fmtDate, num, pct } from "../lib/format";
@@ -35,46 +35,46 @@ export function ResultPanel({ result, previous, title = "Result", note = true })
       <div className="card-head"><h2>{title}</h2><Badge band={result.risk_band}>{BAND_TEXT[result.risk_band]}</Badge></div>
       <div className="result-top">
         <Gauge p={result.probability} band={result.risk_band} />
-        <p style={{ flex: 1, minWidth: 0, color: "var(--text-2)", fontSize: 15 }}>{result.explanation}</p>
+        <p className="lede">{result.explanation}</p>
       </div>
 
       {previous && (
-        <div className="compare mt-16">
-          <span className="muted small">Since last visit ({fmtDate(previous.assessed_at)}):</span>
-          <span>Risk <b className="num">{pct(previous.probability)} → {pct(result.probability)}</b> <Change value={result.probability - previous.probability} /></span>
-          <span>Glucose <b className="num">{num(previous.factors.glucose)} → {num(values.glucose)}</b></span>
-          <span>BMI <b className="num">{num(previous.factors.bmi)} → {num(values.bmi)}</b></span>
+        <div className="compare mt-24">
+          <span className="k">Since visit {previous.visit_number} ({fmtDate(previous.assessed_at)})</span>
+          <span>Risk <span className="num">{pct(previous.probability)} → {pct(result.probability)}</span> <Change value={result.probability - previous.probability} /></span>
+          <span>Glucose <span className="num">{num(previous.factors.glucose)} → {num(values.glucose)}</span></span>
+          <span>BMI <span className="num">{num(previous.factors.bmi)} → {num(values.bmi)}</span></span>
         </div>
       )}
 
       <div className="divider" />
-      <div className="row" style={{ justifyContent: "space-between", marginBottom: 6 }}>
-        <span className="section-title" style={{ margin: 0 }}>{showAll ? "Effect of each factor" : "Main factors"}</span>
-        <button className="btn sm ghost" onClick={() => setShowAll(!showAll)}>{showAll ? "Show less" : "Show all 8"}</button>
+      <div className="row" style={{ justifyContent: "space-between", marginBottom: 4 }}>
+        <span className="section-title">{showAll ? "All eight factors" : "Factors that moved the estimate"}</span>
+        <button className="btn sm ghost" onClick={() => setShowAll(!showAll)}>{showAll ? "Show fewer" : "Show all eight"}</button>
       </div>
-      {shown.length === 0 && <p className="small muted">No single factor stands out; all values are close to average.</p>}
+      {shown.length === 0 && <p className="small muted" style={{ padding: "12px 0" }}>No single factor stands out. All values are close to average.</p>}
       {shown.map((c) => {
         const e = effectWords(c.log_odds);
         return (
           <div className="effect" key={c.field}>
-            <span>{FIELD[c.field].short || FIELD[c.field].label} <span className="faint num">{num(c.value)}</span></span>
+            <span>{FIELD[c.field].short || FIELD[c.field].label}<span className="val num">{num(c.value)}</span></span>
             <span className={`eff ${e.tone}`}>{e.tone === "up" ? "▲ " : e.tone === "down" ? "▼ " : ""}{e.text}</span>
           </div>
         );
       })}
-      {result.warnings?.length > 0 && <div className="note mt-12"><Icon name="info" /><div>{result.warnings.join(" ")}</div></div>}
-      {note && <p className="tiny faint mt-16"><Icon name="alert" size={12} /> Screening estimate only, not a diagnosis.</p>}
+      {result.warnings?.length > 0 && <div className="note mt-16"><Icon name="info" /><div>{result.warnings.join(" ")}</div></div>}
+      {note && <p className="tiny faint mt-16">Screening estimate only. Not a diagnosis.</p>}
     </div>
   );
 }
 
 export function ResultPlaceholder() {
   return (
-    <div className="card" style={{ minHeight: 300, display: "grid", placeItems: "center" }}>
-      <div className="empty" style={{ padding: 20 }}>
-        <div className="ico"><Icon name="calc" size={20} /></div>
-        <h3>Your result will appear here</h3>
-        <p>Fill in all 8 values and press <b>Calculate</b>.</p>
+    <div className="card" style={{ minHeight: 320, display: "grid", placeItems: "center" }}>
+      <div className="empty">
+        <div className="ico"><Icon name="calc" size={18} /></div>
+        <h3>The result appears here</h3>
+        <p>Enter all eight values, then select Calculate.</p>
       </div>
     </div>
   );

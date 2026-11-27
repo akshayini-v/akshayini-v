@@ -19,13 +19,13 @@ function Redirect({ to }) {
 }
 
 function NotFound() {
-  return <div className="container page"><div className="card"><Empty icon="info" title="Page not found" text="This page does not exist."
-    action={<Link to="/" className="btn">Go to the home page</Link>} /></div></div>;
+  return <div className="container page"><div className="card"><Empty icon="info" title="Page not found" text="The address may be wrong, or the page may have moved."
+    action={<Link to="/" className="btn">Back to home</Link>} /></div></div>;
 }
 
 function Forbidden() {
-  return <div className="container page"><div className="card"><Empty icon="lock" title="Administrators only" text="Your role does not have access to this page. Ask your hospital administrator if you need it."
-    action={<Link to="/app" className="btn">Back to dashboard</Link>} /></div></div>;
+  return <div className="container page"><div className="card"><Empty icon="lock" title="Administrators only" text="Your role cannot open this page. Ask an administrator if you need access."
+    action={<Link to="/app" className="btn">Back to the dashboard</Link>} /></div></div>;
 }
 
 export default function App() {

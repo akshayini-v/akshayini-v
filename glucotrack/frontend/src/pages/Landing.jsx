@@ -1,45 +1,44 @@
 import { Gauge } from "../components/charts";
-import { Badge, Icon } from "../components/ui";
+import { Change, Icon } from "../components/ui";
 import { Link } from "../lib/router";
 
-const TOOLS = [
-  ["chart", "Dashboard", "Patient numbers, recent screenings and who needs attention."],
-  ["calc", "New screening", "Choose a patient, enter the eight values, calculate and save the visit."],
-  ["history", "Patient history", "Every visit on one timeline, with a trend chart for risk, glucose, BMI and more."],
-  ["file", "Reports", "All saved screenings, each with a PDF download."],
+const WHAT = [
+  ["Screen a patient", "Choose a patient, enter the eight measurements and see the estimate with the factors behind it. Save the result as a visit."],
+  ["Keep every visit", "A saved visit cannot be edited or deleted. The history shows how the estimate changed from the visit before."],
+  ["Write a report", "Download a PDF for any visit. It lists the factors, the previous visit and the limits of the estimate."],
 ];
 
-const PRIVACY = [
-  ["lock", "No names stored", "Patients are identified only by a reference ID."],
-  ["layers", "Kept apart by hospital", "A hospital sees only its own patients."],
-  ["shield", "Past visits are fixed", "A saved visit cannot be edited or deleted."],
+const LIMITS = [
+  ["It is not a diagnosis", "A risk band is a statistical estimate. Confirm with an HbA1c or fasting glucose test before acting on it."],
+  ["It is not checked for every group", "The model was trained on adult women of Pima heritage. Results for other groups have not been validated."],
+  ["It does not store names", "Patients are identified only by a reference ID. Keep names out of IDs and notes."],
 ];
 
-/* A plausible result, shown as an example of what the hospital screen looks like. */
+/* One worked example, labelled as an example. Numbers are illustrative. */
 function ExampleResult() {
   return (
-    <div className="hero-preview" aria-label="Example screening result">
-      <div className="card-head">
-        <div className="row" style={{ gap: 10 }}>
-          <span className="mono" style={{ fontWeight: 600 }}>RGH-1004</span>
-          <span className="small muted">Visit 3</span>
-        </div>
-        <Badge band="Moderate">Moderate risk</Badge>
+    <div className="example" aria-label="Example screening result">
+      <div className="head">
+        <span className="id">RGH-1004</span>
+        <span className="small muted">Visit 3</span>
       </div>
-      <div className="result-top">
+      <div className="result-top" style={{ alignItems: "center" }}>
         <Gauge p={0.34} band="Moderate" />
-        <p style={{ flex: 1, minWidth: 0, color: "var(--text-2)", fontSize: 15 }}>
-          Glucose and BMI are the main factors raising this estimate.
-        </p>
+        <div className="lede" style={{ fontSize: 15 }}>
+          Glucose and BMI account for most of this estimate. Risk is up since the previous visit.
+        </div>
       </div>
       <div className="compare mt-16">
-        <span>Risk <b className="num">29% → 34%</b> <span className="chg-up num">+5 pts ↑</span></span>
-        <span className="muted small">vs visit 2</span>
+        <span><span className="k">Risk </span><span className="num">29% → 34%</span></span>
+        <Change value={0.05} />
+        <span className="k">since visit 2</span>
       </div>
-      <div className="divider" />
-      <div className="effect"><span>Glucose <span className="faint num">148</span></span><span className="eff up">▲ clearly raises risk</span></div>
-      <div className="effect"><span>BMI <span className="faint num">33.6</span></span><span className="eff up">▲ slightly raises risk</span></div>
-      <div className="effect"><span>Age <span className="faint num">52</span></span><span className="eff up">▲ slightly raises risk</span></div>
+      <div className="mt-16">
+        <div className="effect"><span>Glucose<span className="val">148</span></span><span className="eff up">▲ clearly raises risk</span></div>
+        <div className="effect"><span>BMI<span className="val">33.6</span></span><span className="eff up">▲ slightly raises risk</span></div>
+        <div className="effect"><span>Age<span className="val">52</span></span><span className="eff up">▲ slightly raises risk</span></div>
+      </div>
+      <p className="caption">Example data, not a real patient.</p>
     </div>
   );
 }
@@ -49,55 +48,53 @@ export default function Landing() {
     <>
       <section className="container hero">
         <div>
-          <p className="eyebrow"><Icon name="pulse" size={14} /> Diabetes risk screening</p>
-          <h1>Screen for diabetes risk<br /><span>and follow each patient visit by visit</span></h1>
-          <p className="lead">Eight routine measurements give a risk estimate. Each visit is saved, so the trend stays in view.</p>
-          <div className="row mt-24">
+          <h1>Track diabetes risk <em>one visit at a time</em></h1>
+          <p className="lead">
+            GlucoTrack estimates diabetes risk from eight routine measurements and keeps each visit, so staff can see how the estimate changes over time.
+            It is a screening aid, not a diagnosis.
+          </p>
+          <div className="row mt-32">
             <Link to="/login" className="btn primary lg">Hospital sign in <Icon name="arrowRight" /></Link>
             <Link to="/screening" className="btn lg">Check your risk</Link>
           </div>
+          <p className="note-line">The public check does not store anything you enter.</p>
         </div>
         <ExampleResult />
       </section>
 
-      <section className="l-section" id="hospital">
-        <div className="container">
-          <div className="row" style={{ justifyContent: "space-between", alignItems: "flex-end" }}>
-            <div>
-              <h2>Hospital interface</h2>
-              <p className="muted">Everything your team needs after signing in.</p>
+      <section className="container l-section">
+        <div className="intro">
+          <h2>What the hospital app does</h2>
+          <p>Three jobs, in the order a clinic uses them.</p>
+        </div>
+        <div className="rows">
+          {WHAT.map(([t, d], i) => (
+            <div key={t}>
+              <span className="idx">0{i + 1}</span>
+              <div><h3>{t}</h3><p>{d}</p></div>
             </div>
-            <Link to="/register" className="btn">Register a hospital</Link>
-          </div>
-          <div className="grid g-4 mt-24">
-            {TOOLS.map(([ic, t, d]) => (
-              <Link key={t} to="/login" className="feature hosp-tile">
-                <div className="fi"><Icon name={ic} size={18} /></div>
-                <h3>{t}</h3>
-                <p>{d}</p>
-              </Link>
-            ))}
-          </div>
+          ))}
         </div>
       </section>
 
-      <section className="l-section">
-        <div className="container">
-          <h2>How patient data is kept</h2>
-          <div className="grid g-3 mt-24">
-            {PRIVACY.map(([ic, t, d]) => (
-              <div key={t} className="row" style={{ alignItems: "flex-start", gap: 12, flexWrap: "nowrap" }}>
-                <div className="fi-sm"><Icon name={ic} size={16} /></div>
-                <div><h3 style={{ fontSize: 15, marginBottom: 2 }}>{t}</h3><p className="muted small">{d}</p></div>
-              </div>
-            ))}
-          </div>
+      <section className="container l-section">
+        <div className="intro">
+          <h2>What it does not do</h2>
+          <p>Read these before relying on a result.</p>
+        </div>
+        <div className="rows">
+          {LIMITS.map(([t, d], i) => (
+            <div key={t}>
+              <span className="idx">0{i + 1}</span>
+              <div><h3>{t}</h3><p>{d}</p></div>
+            </div>
+          ))}
         </div>
       </section>
 
       <footer className="footer">
         <div className="container row" style={{ justifyContent: "space-between" }}>
-          <span>GlucoTrack · research prototype</span>
+          <span>GlucoTrack is a research prototype.</span>
           <span>Screening only. Not a medical diagnosis.</span>
         </div>
       </footer>

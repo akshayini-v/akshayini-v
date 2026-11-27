@@ -17,6 +17,7 @@ export default function Records() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [dl, setDl] = useState(null);
+  const filtered = Boolean(q || band);
 
   const load = useCallback(async () => {
     setLoading(true); setError(null);
@@ -35,38 +36,38 @@ export default function Records() {
   return (
     <div className="container page">
       <div className="page-head">
-        <div><h1>Reports</h1><p>All saved screenings. Download a PDF for any visit.</p></div>
-        <Link to="/app/screen" className="btn primary"><Icon name="plus" /> New screening</Link>
+        <div><h1>Reports</h1><p>Every saved screening. Download a PDF for any visit.</p></div>
+        <Link to="/app/screen" className="btn primary"><Icon name="plus" /> Screen a patient</Link>
       </div>
-      <div className="row" style={{ marginBottom: 14 }}>
-        <div className="input-wrap" style={{ width: 340, maxWidth: "100%" }}>
-          <input className="input" placeholder="Search patient ID…" aria-label="Search by patient ID" value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} />
+      <div className="row" style={{ marginBottom: 20 }}>
+        <div className="input-wrap" style={{ width: 320, maxWidth: "100%" }}>
+          <input className="input mono" placeholder="Reference ID" aria-label="Search by reference ID" value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} />
           <span className="suffix"><Icon name="search" /></span>
         </div>
-        <div className="seg">
-          {[["", "All bands"], ["High", "High"], ["Moderate", "Moderate"], ["Low", "Low"]].map(([v, l]) => <button key={v} className={band === v ? "on" : ""} onClick={() => { setBand(v); setPage(0); }}>{l}</button>)}
+        <div className="seg" aria-label="Filter by risk band">
+          {[["", "All"], ["High", "High"], ["Moderate", "Moderate"], ["Low", "Low"]].map(([v, l]) => <button key={v} className={band === v ? "on" : ""} onClick={() => { setBand(v); setPage(0); }}>{l}</button>)}
         </div>
         <span className="spacer" />
         {data && <span className="small muted">{data.total} screening{data.total === 1 ? "" : "s"}</span>}
       </div>
       {error && <ErrorBox error={error} retry={load} />}
-      {!data && loading && <Loading text="Loading records…" />}
+      {!data && loading && <Loading text="Loading reports…" />}
       {data && (data.items.length === 0 ? (
-        <div className="card"><Empty icon="file" title="No screenings found" text={q || band ? "No screenings match these filters." : "Saved screenings will be listed here."}
-          action={q || band ? <button className="btn" onClick={() => { setQ(""); setBand(""); }}>Clear filters</button> : <Link className="btn primary" to="/app/screen">Start a screening</Link>} /></div>
+        <div className="card"><Empty icon="file" title="No screenings found" text={filtered ? "No screenings match these filters." : "Saved screenings appear here."}
+          action={filtered ? <button className="btn" onClick={() => { setQ(""); setBand(""); }}>Clear filters</button> : <Link className="btn primary" to="/app/screen">Screen a patient</Link>} /></div>
       ) : (
-        <div className="table-wrap" style={{ opacity: loading ? 0.6 : 1 }}>
+        <div className="table-wrap" style={{ opacity: loading ? 0.6 : 1, transition: "opacity .15s" }}>
           <table className="data">
-            <thead><tr><th>Patient</th><th>Date</th><th>Risk</th><th>Recorded by</th><th className="r"></th></tr></thead>
+            <thead><tr><th>Patient</th><th>Visit date</th><th>Risk</th><th>Recorded by</th><th className="r"><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
               {data.items.map((a) => (
                 <tr key={a.id}>
-                  <td><Link className="mono" to={`/app/patients/${encodeURIComponent(a.reference_id)}?visit=${a.id}`}>{a.reference_id}</Link></td>
+                  <td className="id"><Link className="mono" to={`/app/patients/${encodeURIComponent(a.reference_id)}?visit=${a.id}`}>{a.reference_id}</Link></td>
                   <td className="nowrap">{fmtDate(a.assessed_at)}</td>
-                  <td><Badge band={a.risk_band}>{pct(a.probability)} · {a.risk_band}</Badge></td>
+                  <td><Badge band={a.risk_band}>{pct(a.probability)}</Badge></td>
                   <td className="muted nowrap">{a.created_by_name || "–"}</td>
                   <td className="r nowrap">
-                    <button className="btn sm" onClick={() => report(a)} disabled={dl === a.id}>{dl === a.id ? <Spinner /> : <Icon name="download" size={14} />} Download PDF</button>
+                    <button className="btn sm" onClick={() => report(a)} disabled={dl === a.id}>{dl === a.id ? <Spinner /> : <Icon name="download" size={14} />} PDF</button>
                   </td>
                 </tr>
               ))}

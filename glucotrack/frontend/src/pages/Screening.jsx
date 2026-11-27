@@ -16,7 +16,7 @@ export default function Screening() {
     e.preventDefault();
     const errs = validateFactors(values);
     setErrors(errs);
-    if (Object.keys(errs).length) { setError({ message: "Please fill in all 8 values." }); return; }
+    if (Object.keys(errs).length) { setError({ message: "Complete all eight measurements to get an estimate." }); return; }
     setBusy(true); setError(null);
     try { setResult(await api("/screening/assess", { method: "POST", body: toNumbers(values) })); }
     catch (err) { setErrors(err.fields || {}); setError(err); setResult(null); }
@@ -32,21 +32,21 @@ export default function Screening() {
   return (
     <div className="container page">
       <div className="page-head">
-        <div><h1>Check diabetes risk</h1><p>Enter 8 values to get an estimate. Nothing you enter here is saved.</p></div>
+        <div><h1>Check your risk</h1><p>Enter eight measurements to get an estimate. Nothing you enter here is stored.</p></div>
       </div>
       <div className="grid g-form">
         <form className="card" onSubmit={calculate} noValidate>
-          <div className="card-head"><h2>Your values</h2><button type="button" className="btn sm ghost" onClick={example}>Fill with example values</button></div>
+          <div className="card-head"><h2>Your measurements</h2><button type="button" className="btn sm ghost" onClick={example}>Use example values</button></div>
           <FactorForm values={values} errors={errors} onChange={setValues} disabled={busy} idPrefix="pub" />
           {error && <div className="mt-16"><ErrorBox error={error} /></div>}
           <div className="row mt-24">
-            <button className="btn primary lg" type="submit" disabled={busy}>{busy ? <><Spinner /> Calculating…</> : <><Icon name="calc" /> Calculate</>}</button>
+            <button className="btn primary lg" type="submit" disabled={busy}>{busy ? <><Spinner /> Calculating</> : <><Icon name="calc" /> Calculate</>}</button>
             <button className="btn lg ghost" type="button" onClick={clear} disabled={busy}>Clear</button>
           </div>
         </form>
-        {result ? <ResultPanel result={result} note={false} /> : <ResultPlaceholder />}
+        {result ? <ResultPanel result={result} note={false} title="Your estimate" /> : <ResultPlaceholder />}
       </div>
-      <div className="mt-16"><Disclaimer compact /></div>
+      <div className="mt-24"><Disclaimer /></div>
     </div>
   );
 }

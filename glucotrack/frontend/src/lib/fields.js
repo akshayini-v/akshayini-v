@@ -1,21 +1,21 @@
 // The eight screening factors. Ranges match backend/app/ml/predictor.py (the server validates again).
 export const FIELDS = [
   { key: "pregnancies", label: "Pregnancies", unit: "count", min: 0, max: 20, step: 1, integer: true,
-    hint: "Number of times pregnant (0 if none or not applicable).", placeholder: "e.g. 2" },
+    hint: "Number of times pregnant. Enter 0 if not applicable.", placeholder: "for example 2" },
   { key: "glucose", label: "Glucose", unit: "mg/dL", min: 40, max: 400, step: 1,
-    hint: "Plasma glucose 2 hours after an oral glucose tolerance test.", placeholder: "e.g. 120" },
+    hint: "Plasma glucose 2 hours after an oral glucose tolerance test.", placeholder: "for example 120" },
   { key: "blood_pressure", label: "Blood pressure", short: "Blood pressure", unit: "mmHg", min: 30, max: 160, step: 1,
-    hint: "Diastolic blood pressure (the lower number).", placeholder: "e.g. 72" },
+    hint: "Diastolic blood pressure (the lower number).", placeholder: "for example 72" },
   { key: "skin_thickness", label: "Skin thickness", short: "Skin thickness", unit: "mm", min: 5, max: 100, step: 1,
-    hint: "Triceps skin-fold thickness.", placeholder: "e.g. 29" },
+    hint: "Triceps skin-fold thickness.", placeholder: "for example 29" },
   { key: "insulin", label: "Insulin", unit: "µU/mL", min: 5, max: 900, step: 1,
-    hint: "2-hour serum insulin.", placeholder: "e.g. 125" },
+    hint: "2-hour serum insulin.", placeholder: "for example 125" },
   { key: "bmi", label: "BMI", unit: "kg/m²", min: 12, max: 70, step: 0.1,
-    hint: "Body mass index: weight (kg) ÷ height (m)².", placeholder: "e.g. 32.0" },
+    hint: "Body mass index: weight (kg) ÷ height (m)².", placeholder: "for example 32.0" },
   { key: "pedigree", label: "Diabetes pedigree function", short: "Family history score", unit: "score", min: 0.05, max: 2.5, step: 0.001,
-    hint: "Family-history score (about 0.08 to 2.4; average 0.47).", placeholder: "e.g. 0.47" },
+    hint: "Family-history score (about 0.08 to 2.4; average 0.47).", placeholder: "for example 0.47" },
   { key: "age", label: "Age", unit: "years", min: 18, max: 110, step: 1, integer: true,
-    hint: "Age in whole years. The model was trained on adults 21 and over.", placeholder: "e.g. 35" },
+    hint: "Age in whole years. The model was trained on adults 21 and over.", placeholder: "for example 35" },
 ];
 
 export const FIELD = Object.fromEntries(FIELDS.map((f) => [f.key, f]));
