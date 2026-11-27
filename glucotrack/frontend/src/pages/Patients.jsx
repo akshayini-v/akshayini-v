@@ -101,7 +101,7 @@ export default function Patients() {
                   <td className="id"><span className="mono">{p.reference_id}</span></td>
                   <td className="r num">{p.visits}</td>
                   <td>{p.last_assessed_at ? <span title={fmtDate(p.last_assessed_at)}>{relative(p.last_assessed_at)}</span> : <span className="faint">–</span>}</td>
-                  <td>{p.last_risk_band ? <Badge band={p.last_risk_band}>{pct(p.last_probability)}</Badge> : <span className="faint">Not screened</span>}</td>
+                  <td>{p.last_risk_band ? <Badge band={p.last_risk_band}>{pct(p.last_probability)} {p.last_risk_band}</Badge> : <span className="faint">Not screened</span>}</td>
                   <td><Change value={p.change} /></td>
                   <td className="r nowrap" onClick={(e) => e.stopPropagation()}>
                     <Link className="btn sm" to={`/app/screen?ref=${encodeURIComponent(p.reference_id)}`}>Screen</Link>

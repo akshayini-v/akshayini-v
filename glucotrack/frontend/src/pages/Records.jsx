@@ -64,7 +64,7 @@ export default function Records() {
                 <tr key={a.id}>
                   <td className="id"><Link className="mono" to={`/app/patients/${encodeURIComponent(a.reference_id)}?visit=${a.id}`}>{a.reference_id}</Link></td>
                   <td className="nowrap">{fmtDate(a.assessed_at)}</td>
-                  <td><Badge band={a.risk_band}>{pct(a.probability)}</Badge></td>
+                  <td><Badge band={a.risk_band}>{pct(a.probability)} {a.risk_band}</Badge></td>
                   <td className="muted nowrap">{a.created_by_name || "–"}</td>
                   <td className="r nowrap">
                     <button className="btn sm" onClick={() => report(a)} disabled={dl === a.id}>{dl === a.id ? <Spinner /> : <Icon name="download" size={14} />} PDF</button>

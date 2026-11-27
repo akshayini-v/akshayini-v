@@ -56,7 +56,7 @@ export default function Dashboard() {
                     <tr key={a.id} className="clickable" onClick={() => open(a.reference_id, a.id)}>
                       <td className="id"><span className="mono">{a.reference_id}</span></td>
                       <td title={fmtDate(a.assessed_at)}>{relative(a.assessed_at)}</td>
-                      <td><Badge band={a.risk_band}>{pct(a.probability)}</Badge></td>
+                      <td><Badge band={a.risk_band}>{pct(a.probability)} {a.risk_band}</Badge></td>
                       <td className="muted">{a.created_by_name}</td>
                     </tr>
                   ))}

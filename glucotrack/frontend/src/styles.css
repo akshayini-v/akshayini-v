@@ -363,3 +363,10 @@ table.data .id a { font-family: var(--mono); font-size: 13.5px; color: var(--tex
   .band-legend { grid-template-columns: 1fr; }
 }
 @media print { .topbar, .toasts { display: none; } }
+
+/* medium desktop widths: keep every nav link visible */
+@media (max-width: 1180px) {
+  .user-chip .who { display: none; }
+  .nav a { padding: 8px 10px; }
+  .topbar .container { gap: 20px; }
+}
