@@ -8,7 +8,7 @@ import { FIELD, FIELDS } from "../lib/fields";
 import { bandColor, fmtDate, num, pct, signed } from "../lib/format";
 import { Link } from "../lib/router";
 
-const COLORS = { risk: "var(--accent)", glucose: "var(--accent-2)", bmi: "#a78bfa", blood_pressure: "#f59e8b", insulin: "#e0b04a", skin_thickness: "#7dd3a8", pedigree: "#93a8d6", age: "#c3a4e6", pregnancies: "#9ab8c9" };
+const LINE_COLOR = "var(--accent)"; // one series shows at a time, so one accent is enough
 const METRICS = [["risk", "Risk"], ["glucose", "Glucose"], ["bmi", "BMI"], ["blood_pressure", "Blood pressure"], ["insulin", "Insulin"], ["skin_thickness", "Skin thickness"], ["age", "Age"], ["pregnancies", "Pregnancies"], ["pedigree", "Family history"]];
 
 export default function PatientDetail({ reference, query }) {
@@ -106,16 +106,16 @@ export default function PatientDetail({ reference, query }) {
                   yDomain={isRisk ? [0, Math.min(1, Math.max(0.6, Math.ceil((maxRisk + 0.1) * 10) / 10))] : undefined}
                   yFormat={isRisk ? (v) => `${Math.round(v * 100)}%` : (v) => num(v)}
                   thresholds={isRisk ? [{ value: 0.3, label: "Moderate 30%", color: "var(--mod)" }, { value: 0.5, label: "High 50%", color: "var(--high)" }] : []}
-                  series={[{ key: metric, label: isRisk ? "Risk" : FIELD[metric].label, color: COLORS[metric], area: isRisk,
+                  series={[{ key: metric, label: isRisk ? "Risk" : FIELD[metric].label, color: LINE_COLOR, area: isRisk,
                     format: isRisk ? (v) => pct(v) : (v) => `${num(v)} ${FIELD[metric].unit}` }]}
                   ariaLabel={`${isRisk ? "Risk" : FIELD[metric].label} across visits`} />
               </>
             ) : (
               <div style={{ overflowX: "auto" }}>
                 <table className="data">
-                  <thead><tr><th></th>{history.map((a, i) => <th key={a.id} className="r" style={{ cursor: "pointer", color: i === sel ? "var(--accent-2)" : undefined }} onClick={() => setSel(i)}>Visit {a.visit_number}<div className="tiny faint" style={{ fontWeight: 500 }}>{fmtDate(a.assessed_at)}</div></th>)}</tr></thead>
+                  <thead><tr><th></th>{history.map((a, i) => <th key={a.id} className="r" style={{ cursor: "pointer", color: i === sel ? "var(--accent)" : undefined }} onClick={() => setSel(i)}>Visit {a.visit_number}<div className="tiny faint" style={{ fontWeight: 500 }}>{fmtDate(a.assessed_at)}</div></th>)}</tr></thead>
                   <tbody>
-                    <tr><td><b>Risk</b></td>{history.map((a) => <td key={a.id} className="r num" style={{ color: bandColor(a.risk_band), fontWeight: 650 }}>{pct(a.probability)}</td>)}</tr>
+                    <tr><td><b>Risk</b></td>{history.map((a) => <td key={a.id} className="r num" style={{ color: bandColor(a.risk_band), fontWeight: 500 }}>{pct(a.probability)}</td>)}</tr>
                     {FIELDS.map((f) => (
                       <tr key={f.key}><td>{f.short || f.label} <span className="faint tiny">{f.unit === "count" || f.unit === "score" ? "" : f.unit}</span></td>
                         {history.map((a) => <td key={a.id} className="r num">{num(a.factors[f.key])}</td>)}</tr>

@@ -29,7 +29,7 @@ const PATHS = {
   calc: "M5 3h14v18H5z M8 7h8 M8 11h2 M14 11h2 M8 15h2 M14 15h2 M8 18h2 M14 18h2",
 };
 
-export function Icon({ name, size = 16, stroke = 1.8, ...rest }) {
+export function Icon({ name, size = 16, stroke = 1.5, ...rest }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={stroke}
       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...rest}>

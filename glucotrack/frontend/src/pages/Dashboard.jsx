@@ -63,7 +63,7 @@ export default function Dashboard() {
             <div className="grid" style={{ gap: 16, alignContent: "start" }}>
               <div className="card">
                 <div className="card-head"><h3>Needs attention</h3></div>
-                {data.high.length === 0 && s.rising.length === 0 ? <p className="small muted">No high-risk or rising patients. 🎉</p> : (
+                {data.high.length === 0 && s.rising.length === 0 ? <p className="small muted">No high-risk or rising patients.</p> : (
                   <div className="grid" style={{ gap: 2 }}>
                     {data.high.map((p) => (
                       <button key={p.reference_id} className="list-row" onClick={() => open(p.reference_id)}>

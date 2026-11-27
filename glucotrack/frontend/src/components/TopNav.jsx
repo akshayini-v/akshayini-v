@@ -16,7 +16,7 @@ function useTheme() {
 export function Brand() {
   return (
     <Link to="/" className="brand" aria-label="GlucoTrack home">
-      <span className="mark"><Icon name="logo" size={17} stroke={2} style={{ color: "var(--accent)" }} /></span>
+      <span className="mark"><Icon name="logo" size={18} stroke={1.8} /></span>
       GlucoTrack
     </Link>
   );
@@ -61,7 +61,7 @@ export default function TopNav({ path }) {
             </>
           ) : (
             <>
-              <Link to="/register" className="btn primary">Register hospital</Link>
+              <Link to="/register" className="btn">Register hospital</Link>
             </>
           )}
         </div>

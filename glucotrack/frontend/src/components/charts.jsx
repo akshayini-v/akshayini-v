@@ -184,7 +184,7 @@ export function BandBar({ counts }) {
         {items.map(([k, c]) => (
           <div key={k}>
             <div className="small muted row" style={{ gap: 6 }}><span style={{ width: 8, height: 8, borderRadius: 2, background: c, display: "inline-block" }} />{k}</div>
-            <div style={{ fontSize: 22, fontWeight: 650 }} className="num">{counts[k] || 0}</div>
+            <div style={{ fontSize: 22, fontWeight: 500 }} className="num">{counts[k] || 0}</div>
             <div className="tiny faint">{total ? Math.round(((counts[k] || 0) / total) * 100) : 0}% of patients</div>
           </div>
         ))}
