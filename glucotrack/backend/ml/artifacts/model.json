@@ -1,0 +1,221 @@
+{
+  "model_version": "glucotrack-lr-1.0",
+  "model_type": "Logistic regression (scikit-learn), median imputation + standardisation",
+  "trained_at": "2026-11-27T08:38:17+00:00",
+  "dataset": {
+    "name": "Pima Indians Diabetes (NIDDK / UCI)",
+    "rows": 768,
+    "positives": 268,
+    "file_sha256": "698c203a14aa31941d2251175330c9199f3ccdb31597abbba2a3e35416257a72",
+    "population": "Female patients of Pima Indian heritage, aged 21 and over (Arizona, USA)",
+    "same_as": "Dataset used in the Federated Learning Colab project"
+  },
+  "split": {
+    "train": 536,
+    "validation": 116,
+    "test": 116,
+    "seed": 42,
+    "stratified": true
+  },
+  "selected_C": 3.0,
+  "validation_auc_by_C": {
+    "0.01": 0.8215,
+    "0.03": 0.827,
+    "0.1": 0.8309,
+    "0.3": 0.8351,
+    "1.0": 0.8367,
+    "3.0": 0.8374
+  },
+  "test_metrics": {
+    "roc_auc": 0.8372,
+    "accuracy": 0.7069,
+    "precision": 0.5789,
+    "recall_sensitivity": 0.55,
+    "specificity": 0.7895,
+    "f1": 0.5641,
+    "brier": 0.1601,
+    "confusion": {
+      "tn": 60,
+      "fp": 16,
+      "fn": 18,
+      "tp": 22
+    },
+    "n": 116
+  },
+  "cv5_roc_auc": {
+    "mean": 0.8363,
+    "sd": 0.0202
+  },
+  "calibration_test": {
+    "mean_predicted": [
+      0.046,
+      0.114,
+      0.288,
+      0.543,
+      0.825
+    ],
+    "observed_rate": [
+      0.042,
+      0.043,
+      0.435,
+      0.478,
+      0.739
+    ]
+  },
+  "features": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "medians": [
+    3.0,
+    117.0,
+    72.0,
+    29.0,
+    125.0,
+    32.3,
+    0.379,
+    29.0
+  ],
+  "mean": [
+    3.8650306748466257,
+    121.6579754601227,
+    72.29294478527608,
+    28.961656441717793,
+    137.40184049079755,
+    32.39938650306749,
+    0.4742806748466258,
+    33.4079754601227
+  ],
+  "scale": [
+    3.365314482106573,
+    30.16830927057061,
+    12.225579612014805,
+    8.76709910426782,
+    77.53092315774622,
+    6.754180681536158,
+    0.32857647893599146,
+    11.762180641668897
+  ],
+  "coef": [
+    0.40351222729779657,
+    1.1426169464164448,
+    -0.08945216332248063,
+    0.06540945078574975,
+    -0.02534498811285131,
+    0.6502314272736375,
+    0.24331971609446987,
+    0.12144955787227686
+  ],
+  "intercept": -0.8523740136610943,
+  "training_ranges": {
+    "Pregnancies": {
+      "min": 0.0,
+      "p01": 0.0,
+      "p99": 13.0,
+      "max": 17.0
+    },
+    "Glucose": {
+      "min": 44.0,
+      "p01": 67.62,
+      "p99": 196.0,
+      "max": 199.0
+    },
+    "BloodPressure": {
+      "min": 24.0,
+      "p01": 44.0,
+      "p99": 106.0,
+      "max": 122.0
+    },
+    "SkinThickness": {
+      "min": 7.0,
+      "p01": 10.0,
+      "p99": 53.200000000000045,
+      "max": 99.0
+    },
+    "Insulin": {
+      "min": 14.0,
+      "p01": 18.0,
+      "p99": 580.4699999999998,
+      "max": 846.0
+    },
+    "BMI": {
+      "min": 18.2,
+      "p01": 19.5,
+      "p99": 51.011999999999865,
+      "max": 67.1
+    },
+    "DiabetesPedigreeFunction": {
+      "min": 0.078,
+      "p01": 0.09468,
+      "p99": 1.6983300000000001,
+      "max": 2.42
+    },
+    "Age": {
+      "min": 21.0,
+      "p01": 21.0,
+      "p99": 67.0,
+      "max": 81.0
+    }
+  },
+  "threshold": 0.5,
+  "risk_bands": [
+    {
+      "name": "Low",
+      "max": 0.3
+    },
+    {
+      "name": "Moderate",
+      "max": 0.5
+    },
+    {
+      "name": "High",
+      "max": 1.01
+    }
+  ],
+  "federated_reference": {
+    "name": "Federated model (FedAvg + DP-SGD + secure aggregation)",
+    "source": "Colab project Federated_Learning_Healthcare.ipynb, results_bundle.zip",
+    "coef": [
+      0.14656091035520277,
+      1.5881837382635662,
+      0.055859686827570976,
+      0.20435751813938183,
+      0.3690740674401748,
+      0.6297139766934193,
+      0.4178997536352576,
+      0.28183297707688854
+    ],
+    "intercept": -1.08748168484429,
+    "mean": [
+      3.7397769516728623,
+      122.12546468401487,
+      72.67657992565056,
+      28.813197026022305,
+      138.7007434944238,
+      32.31254646840149,
+      0.4672918215613384,
+      33.072490706319705
+    ],
+    "scale": [
+      3.2753355551113508,
+      31.772828082151758,
+      12.057153617618605,
+      8.545850131089328,
+      81.97931124110627,
+      6.947626404786003,
+      0.33521596873537335,
+      11.457061657603209
+    ],
+    "test_roc_auc": 0.839,
+    "test_accuracy": 0.8,
+    "epsilon": 12.05,
+    "delta": 1e-05
+  },
+  "intended_use": "Screening support and education only. Not a medical diagnosis and not validated for clinical use."
+}
