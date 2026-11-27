@@ -79,7 +79,7 @@ export function Team() {
             <tbody>
               {users.map((u) => (
                 <tr key={u.id}>
-                  <td><span>{u.full_name}</span>{u.id === user.id && <span className="badge accent" style={{ marginLeft: 10 }}>You</span>}</td>
+                  <td><span>{u.full_name}</span>{u.id === user.id && <span className="badge accent" style={{ marginLeft: 8 }}>You</span>}</td>
                   <td className="muted">{u.email}</td>
                   <td>
                     <select className="input" style={{ height: 32, width: 160 }} value={u.role} disabled={u.id === user.id || busy === u.id} aria-label={`Role for ${u.full_name}`}

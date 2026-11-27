@@ -25,6 +25,8 @@ export function Brand() {
 export default function TopNav({ path }) {
   const { user, signOut, confirm } = useApp();
   const [theme, toggle] = useTheme();
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => { setMenuOpen(false); }, [path]);
   const on = (p, exact) => (exact ? path === p : path === p || path.startsWith(p + "/")) ? "on" : "";
 
   const appLinks = [
@@ -45,10 +47,11 @@ export default function TopNav({ path }) {
     <header className="topbar">
       <div className="container">
         <Brand />
-        <nav className="nav" aria-label="Main">
+        <nav className={`nav${menuOpen ? " open" : ""}`} aria-label="Main">
           {links.map(([to, label, exact]) => <Link key={to} to={to} className={on(to, exact)}>{label}</Link>)}
         </nav>
         <div className="nav-right">
+          <button className="btn ghost icon-btn menu-btn" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Open the menu"><Icon name={menuOpen ? "x" : "menu"} /></button>
           <button className="btn ghost icon-btn" onClick={toggle} title={theme === "dark" ? "Use the light theme" : "Use the dark theme"}
             aria-label={theme === "dark" ? "Use the light theme" : "Use the dark theme"}><Icon name={theme === "dark" ? "sun" : "moon"} /></button>
           {user ? (

@@ -17,7 +17,7 @@ export default function Dashboard() {
     setError(null);
     try {
       const [summary, recent, high] = await Promise.all([
-        api("/dashboard/summary"), api("/assessments?limit=6"), api("/patients?band=High&limit=6")]);
+        api("/dashboard/summary"), api("/assessments?limit=8"), api("/patients?band=High&limit=6")]);
       setData({ summary, recent: recent.items, high: high.items });
     } catch (e) { setError(e); }
   }, []);
@@ -45,11 +45,11 @@ export default function Dashboard() {
 
           <div className="grid g-main mt-24">
             <div className="table-wrap">
-              <div className="card-head" style={{ padding: "20px 24px 0", margin: 0 }}>
+              <div className="table-head">
                 <h2>Latest screenings</h2>
                 <Link to="/app/records" className="small">All reports</Link>
               </div>
-              <table className="data" style={{ marginTop: 16 }}>
+              <table className="data">
                 <thead><tr><th>Patient</th><th>Visit</th><th>Risk</th><th>Recorded by</th></tr></thead>
                 <tbody>
                   {data.recent.map((a) => (

@@ -66,7 +66,7 @@ function PatientPicker({ onPick, initialRef }) {
               <p className="small muted" style={{ padding: "8px 0" }}>No matching patients. <button type="button" className="link-btn" onClick={() => setMode("new")}>Register a new patient</button></p>
             )}
             {list.map((p) => (
-              <button type="button" key={p.id} className="list-row" style={{ padding: "14px 10px" }} onClick={() => onPick(p)}>
+              <button type="button" key={p.id} className="list-row" onClick={() => onPick(p)}>
                 <span className="mono" style={{ minWidth: 110 }}>{p.reference_id}</span>
                 <span className="small muted" style={{ flex: 1 }}>{p.visits} visit{p.visits === 1 ? "" : "s"}{p.last_assessed_at ? `, last on ${fmtDate(p.last_assessed_at)}` : ", not screened yet"}</span>
                 {p.last_risk_band && <span className="small num">{pct(p.last_probability)}</span>}

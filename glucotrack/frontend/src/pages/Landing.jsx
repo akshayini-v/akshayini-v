@@ -70,8 +70,8 @@ export default function Landing() {
         <div className="rows">
           {WHAT.map(([t, d], i) => (
             <div key={t}>
-              <span className="idx">0{i + 1}</span>
-              <div><h3>{t}</h3><p>{d}</p></div>
+              <div className="rowhead"><span className="idx">0{i + 1}</span><h3>{t}</h3></div>
+              <p>{d}</p>
             </div>
           ))}
         </div>
@@ -85,8 +85,8 @@ export default function Landing() {
         <div className="rows">
           {LIMITS.map(([t, d], i) => (
             <div key={t}>
-              <span className="idx">0{i + 1}</span>
-              <div><h3>{t}</h3><p>{d}</p></div>
+              <div className="rowhead"><span className="idx">0{i + 1}</span><h3>{t}</h3></div>
+              <p>{d}</p>
             </div>
           ))}
         </div>

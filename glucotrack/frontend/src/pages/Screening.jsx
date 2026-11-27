@@ -36,7 +36,7 @@ export default function Screening() {
       </div>
       <div className="grid g-form">
         <form className="card" onSubmit={calculate} noValidate>
-          <div className="card-head"><h2>Your measurements</h2><button type="button" className="btn sm ghost" onClick={example}>Use example values</button></div>
+          <div className="card-head"><h2>Your measurements</h2><button type="button" className="btn sm" onClick={example}>Use example values</button></div>
           <FactorForm values={values} errors={errors} onChange={setValues} disabled={busy} idPrefix="pub" />
           {error && <div className="mt-16"><ErrorBox error={error} /></div>}
           <div className="row mt-24">

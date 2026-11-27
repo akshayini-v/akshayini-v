@@ -24,6 +24,7 @@ const PATHS = {
   layers: "M12 2l10 5-10 5L2 7z M2 17l10 5 10-5 M2 12l10 5 10-5",
   x: "M18 6L6 18 M6 6l12 12",
   refresh: "M23 4v6h-6 M1 20v-6h6 M3.5 9a9 9 0 0 1 14.8-3.4L23 10 M1 14l4.6 4.4A9 9 0 0 0 20.5 15",
+  menu: "M3 6h18 M3 12h18 M3 18h18",
   calc: "M5 3h14v18H5z M8 7h8 M8 11h2 M14 11h2 M8 15h2 M14 15h2 M8 18h2 M14 18h2",
 };
 
